@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meghanath — Becoming AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;1,9..144,200;1,9..144,300&family=DM+Mono:wght@300;400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:       #0B0B0F;
+  --surface:  #141419;
+  --card:     #1A1A21;
+  --card-hi:  #1F1F28;
+  --text:     #EAEAEA;
+  --muted:    #9A9AA4;
+  --faint:    rgba(234,234,234,0.05);
+  --border:   rgba(234,234,234,0.07);
+  --border-hi:rgba(124,139,255,0.25);
+  --accent:   #7C8BFF;
+  --accent-dim:rgba(124,139,255,0.12);
+  --accent-glow:rgba(124,139,255,0.06);
+  --serif:    'Fraunces', Georgia, serif;
+  --mono:     'DM Mono', monospace;
+  --ins:      'Instrument Serif', Georgia, serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--ins);
+  font-weight:400;
+  line-height:1.8;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ─── CURSOR ─── */
+#cur{
+  position:fixed;width:6px;height:6px;
+  background:var(--accent);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform .12s ease,opacity .2s;
+}
+#cur-ring{
+  position:fixed;width:28px;height:28px;
+  border:1px solid var(--accent);border-radius:50%;
+  pointer-events:none;z-index:9998;opacity:.3;
+  transform:translate(-50%,-50%);
+  transition:width .25s,height .25s,opacity .2s;
+}
+body.h #cur{transform:translate(-50%,-50%) scale(3);opacity:.6;}
+body.h #cur-ring{width:44px;height:44px;opacity:.1;}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.25rem 3.5rem;
+  transition:background .3s,border-color .3s;
+  border-bottom:1px solid transparent;
+}
+nav.s{background:rgba(11,11,15,.9);backdrop-filter:blur(16px);border-color:var(--border);}
+.nav-title{
+  font-family:var(--mono);font-size:.65rem;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);text-decoration:none;
+}
+.nav-chapters{display:flex;gap:2rem;list-style:none;}
+.nav-chapters a{
+  font-family:var(--mono);font-size:.6rem;
+  letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;color:var(--muted);
+  transition:color .2s;
+}
+.nav-chapters a:hover{color:var(--text);}
+
+/* ─── STATUS PANEL ─── */
+#status{
+  position:fixed;right:1.5rem;bottom:1.5rem;
+  z-index:150;
+  display:flex;flex-direction:column;gap:0;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:6px;
+  overflow:hidden;
+  width:190px;
+  transition:opacity .3s,transform .3s;
+}
+#status.hidden{opacity:0;transform:translateY(10px);pointer-events:none;}
+.status-header{
+  padding:.6rem 1rem;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  font-family:var(--mono);font-size:.55rem;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);
+}
+.status-row{
+  padding:.65rem 1rem;
+  border-bottom:1px solid var(--border);
+}
+.status-row:last-child{border-bottom:none;}
+.status-label{
+  font-family:var(--mono);font-size:.55rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:.2rem;
+}
+.status-value{
+  font-family:var(--ins);font-size:.8rem;
+  color:var(--text);line-height:1.4;
+}
+.status-dot{
+  display:inline-block;width:5px;height:5px;
+  border-radius:50%;background:var(--accent);
+  margin-right:.4rem;vertical-align:middle;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(124,139,255,.4);}
+  50%{opacity:.7;box-shadow:0 0 0 4px rgba(124,139,255,0);}
+}
+
+/* ─── CHAPTER SYSTEM ─── */
+.chapter{
+  min-height:100vh;
+  padding:7rem 3.5rem 6rem;
+  position:relative;
+  display:flex;flex-direction:column;
+  justify-content:center;
+}
+.chapter-num{
+  font-family:var(--mono);font-size:.6rem;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);opacity:.7;
+  margin-bottom:.75rem;
+}
+.chapter-divider{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,var(--border) 0%, transparent 100%);
+  margin-bottom:4rem;
+}
+
+/* ─── CH1: ORIGINS ─── */
+#ch1{
+  min-height:100vh;
+  padding:0 3.5rem;
+  justify-content:center;
+  overflow:hidden;
+}
+.origins-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5rem;
+  align-items:center;
+  max-width:1100px;
+}
+.origins-ghost{
+  position:absolute;
+  right:-4rem;top:50%;
+  transform:translateY(-50%);
+  font-family:var(--serif);
+  font-size:clamp(9rem,22vw,20rem);
+  font-weight:200;font-style:italic;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(124,139,255,.06);
+  pointer-events:none;user-select:none;
+  white-space:nowrap;
+  line-height:1;
+}
+.ch1-eyebrow{
+  font-family:var(--mono);font-size:.6rem;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1.5rem;
+  opacity:0;transform:translateY(12px);
+  animation:fu .8s .3s ease forwards;
+}
+.ch1-heading{
+  font-family:var(--serif);
+  font-size:clamp(3rem,6vw,5.5rem);
+  font-weight:200;line-height:1.1;
+  letter-spacing:-.025em;
+  opacity:0;transform:translateY(18px);
+  animation:fu 1s .5s ease forwards;
+}
+.ch1-heading em{font-style:italic;color:var(--accent);}
+.ch1-body{
+  font-family:var(--ins);font-size:1.05rem;
+  color:var(--muted);line-height:1.9;
+  opacity:0;transform:translateY(14px);
+  animation:fu .9s .9s ease forwards;
+}
+.ch1-body p+p{margin-top:1rem;}
+.ch1-coords{
+  margin-top:2rem;
+  display:flex;gap:2.5rem;
+  opacity:0;animation:fu .8s 1.2s ease forwards;
+}
+.coord{
+  font-family:var(--mono);font-size:.65rem;
+  letter-spacing:.1em;color:var(--muted);
+}
+.coord strong{display:block;color:var(--text);font-size:.75rem;margin-bottom:.2rem;}
+.hero-scroll-cue{
+  position:absolute;bottom:2.5rem;left:3.5rem;
+  display:flex;align-items:center;gap:.75rem;
+  opacity:0;animation:fu .7s 1.6s ease forwards;
+}
+.scroll-bar{
+  width:36px;height:1px;background:var(--accent);
+  transform-origin:left;transform:scaleX(0);
+  animation:expand 1.2s 1.9s ease forwards;
+}
+.scroll-txt{
+  font-family:var(--mono);font-size:.55rem;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--muted);
+}
+
+/* ─── CH2: WHY AI ─── */
+#ch2{background:var(--surface);}
+.why-layout{
+  display:grid;grid-template-columns:2fr 1fr;
+  gap:5rem;align-items:start;
+}
+.why-statement{
+  font-family:var(--serif);
+  font-size:clamp(1.6rem,3vw,2.8rem);
+  font-weight:200;line-height:1.3;
+  letter-spacing:-.015em;
+}
+.why-statement em{font-style:italic;color:var(--accent);}
+.why-statement span.hl{
+  display:inline-block;
+  border-bottom:1px solid rgba(124,139,255,.4);
+  padding-bottom:1px;
+}
+.why-prose{
+  font-family:var(--ins);font-size:1rem;
+  color:var(--muted);line-height:1.85;
+}
+.why-prose p+p{margin-top:1rem;}
+.why-sidebar{
+  display:flex;flex-direction:column;gap:1px;
+  margin-top:.5rem;
+}
+.why-card{
+  padding:1.25rem 1.5rem;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:3px;
+  transition:border-color .25s,background .25s;
+}
+.why-card:hover{border-color:var(--border-hi);background:var(--card-hi);}
+.why-card-label{
+  font-family:var(--mono);font-size:.55rem;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.4rem;
+}
+.why-card-text{
+  font-family:var(--ins);font-size:.85rem;
+  color:var(--text);line-height:1.55;
+}
+
+/* ─── CH3: EXPERIMENTS ─── */
+#ch3{}
+.exp-list{
+  display:flex;flex-direction:column;
+  border-top:1px solid var(--border);
+}
+.exp-item{
+  display:grid;
+  grid-template-columns:60px 1fr 280px;
+  gap:2rem;
+  padding:2rem 0;
+  border-bottom:1px solid var(--border);
+  position:relative;
+  transition:background .2s;
+  cursor:none;
+}
+.exp-item::before{
+  content:'';position:absolute;
+  left:-3.5rem;right:-3.5rem;top:0;bottom:0;
+  background:var(--accent-glow);
+  opacity:0;transition:opacity .3s;
+  pointer-events:none;
+}
+.exp-item:hover::before{opacity:1;}
+.exp-n{
+  font-family:var(--mono);font-size:.65rem;
+  letter-spacing:.1em;color:var(--accent);opacity:.5;
+  padding-top:.15rem;
+}
+.exp-title{
+  font-family:var(--serif);font-size:1.3rem;
+  font-weight:300;letter-spacing:-.01em;
+  margin-bottom:.5rem;
+}
+.exp-desc{
+  font-family:var(--ins);font-size:.9rem;
+  color:var(--muted);line-height:1.7;
+}
+.exp-right{
+  display:flex;flex-direction:column;
+  justify-content:center;gap:.6rem;
+}
+.exp-tech{
+  display:flex;flex-wrap:wrap;gap:.35rem;
+  justify-content:flex-end;
+}
+.pill{
+  font-family:var(--mono);font-size:.55rem;
+  letter-spacing:.08em;padding:.2rem .6rem;
+  background:var(--faint);border:1px solid var(--border);
+  border-radius:2px;color:var(--muted);
+}
+.exp-tag{
+  text-align:right;
+  font-family:var(--mono);font-size:.55rem;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);
+}
+
+/* ─── CH4: RESEARCH NOTES ─── */
+#ch4{background:var(--surface);}
+.notes-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:1.5rem;
+}
+.note-card{
+  padding:2rem;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:4px;
+  position:relative;
+  overflow:hidden;
+  transition:border-color .25s,transform .25s;
+}
+.note-card:hover{
+  border-color:var(--border-hi);
+  transform:translateY(-3px);
+}
+.note-card::after{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:1px;
+  background:var(--accent);
+  opacity:0;transition:opacity .25s;
+}
+.note-card:hover::after{opacity:1;}
+.note-status{
+  font-family:var(--mono);font-size:.55rem;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.85rem;
+  display:flex;align-items:center;gap:.5rem;
+}
+.note-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--accent);
+  animation:pulse 2.5s infinite;
+}
+.note-dot.inactive{background:var(--muted);animation:none;}
+.note-title{
+  font-family:var(--serif);font-size:1.15rem;
+  font-weight:300;line-height:1.35;
+  margin-bottom:.7rem;
+  letter-spacing:-.01em;
+}
+.note-body{
+  font-family:var(--ins);font-size:.88rem;
+  color:var(--muted);line-height:1.75;
+}
+.note-collab{
+  margin-top:1rem;
+  font-family:var(--mono);font-size:.55rem;
+  letter-spacing:.08em;color:rgba(154,154,164,.5);
+}
+.note-phd-banner{
+  grid-column:1/-1;
+  padding:2rem 2.5rem;
+  background:var(--accent-dim);
+  border:1px solid var(--border-hi);
+  border-radius:4px;
+  display:flex;align-items:center;gap:2rem;
+}
+.note-phd-icon{
+  font-size:2.5rem;flex-shrink:0;
+  filter:grayscale(.4);
+}
+.note-phd-label{
+  font-family:var(--mono);font-size:.6rem;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.5rem;
+}
+.note-phd-text{
+  font-family:var(--serif);font-size:1.1rem;
+  font-weight:300;color:var(--text);line-height:1.4;
+}
+
+/* ─── CH5: THE LIBRARY ─── */
+#ch5{}
+.library-intro{
+  max-width:640px;
+  font-family:var(--ins);font-size:1.1rem;
+  color:var(--muted);line-height:1.85;
+  margin-bottom:3.5rem;
+}
+.worlds-shelf{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  border:1px solid var(--border);
+  border-radius:4px;
+  overflow:hidden;
+}
+.shelf-item{
+  padding:2rem;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  transition:background .25s;
+  position:relative;
+  overflow:hidden;
+}
+.shelf-item:nth-child(3n){border-right:none;}
+.shelf-item:nth-last-child(-n+3){border-bottom:none;}
+.shelf-item:hover{background:var(--card);}
+.shelf-glyph{
+  font-size:1.6rem;margin-bottom:1rem;
+  display:block;
+  filter:grayscale(1) opacity(.5);
+  transition:filter .25s;
+}
+.shelf-item:hover .shelf-glyph{filter:grayscale(0) opacity(1);}
+.shelf-cat{
+  font-family:var(--mono);font-size:.55rem;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.4rem;
+}
+.shelf-title{
+  font-family:var(--serif);font-size:1rem;
+  font-weight:300;margin-bottom:.4rem;
+}
+.shelf-body{
+  font-family:var(--ins);font-size:.82rem;
+  color:var(--muted);line-height:1.65;
+}
+.library-verse{
+  margin-top:3rem;
+  padding:2.5rem;
+  border-left:2px solid var(--accent);
+  background:var(--accent-glow);
+  border-radius:0 4px 4px 0;
+  max-width:600px;
+}
+.library-verse blockquote{
+  font-family:var(--serif);font-size:1.25rem;
+  font-style:italic;font-weight:200;
+  line-height:1.65;color:var(--text);
+}
+.library-verse cite{
+  display:block;margin-top:1rem;
+  font-family:var(--mono);font-size:.55rem;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);font-style:normal;
+}
+
+/* ─── CH6: THE ROAD ─── */
+#ch6{background:var(--surface);}
+.road-layout{
+  display:grid;grid-template-columns:1fr 380px;
+  gap:5rem;align-items:start;
+}
+.road-timeline{
+  position:relative;
+  padding-left:2rem;
+}
+.road-timeline::before{
+  content:'';position:absolute;
+  left:0;top:8px;bottom:8px;
+  width:1px;background:var(--border);
+}
+.road-stop{
+  position:relative;
+  padding-bottom:2.5rem;
+}
+.road-stop:last-child{padding-bottom:0;}
+.road-stop::before{
+  content:'';position:absolute;
+  left:-2rem;top:6px;
+  width:7px;height:7px;border-radius:50%;
+  background:var(--bg);
+  border:1px solid var(--border);
+  transform:translateX(-3px);
+  transition:border-color .2s,background .2s;
+}
+.road-stop:hover::before{border-color:var(--accent);background:var(--accent);}
+.road-stop.active::before{background:var(--accent);border-color:var(--accent);}
+.road-date{
+  font-family:var(--mono);font-size:.6rem;
+  letter-spacing:.12em;color:var(--accent);
+  margin-bottom:.3rem;
+}
+.road-title{
+  font-family:var(--serif);font-size:1.05rem;
+  font-weight:300;margin-bottom:.3rem;
+}
+.road-desc{
+  font-family:var(--ins);font-size:.85rem;
+  color:var(--muted);line-height:1.65;
+}
+.road-phd{
+  padding:2rem;
+  background:var(--card);
+  border:1px solid var(--border-hi);
+  border-radius:4px;
+}
+.road-phd-label{
+  font-family:var(--mono);font-size:.55rem;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1rem;
+}
+.road-phd-heading{
+  font-family:var(--serif);font-size:1.5rem;
+  font-weight:200;font-style:italic;
+  line-height:1.3;margin-bottom:1rem;
+  color:var(--text);
+}
+.road-phd-body{
+  font-family:var(--ins);font-size:.88rem;
+  color:var(--muted);line-height:1.75;
+}
+.road-phd-flags{
+  margin-top:1.25rem;
+  display:flex;flex-direction:column;gap:.5rem;
+}
+.road-flag{
+  font-family:var(--mono);font-size:.6rem;
+  letter-spacing:.08em;
+  display:flex;align-items:center;gap:.6rem;
+  color:var(--muted);
+}
+.road-flag::before{content:'→';color:var(--accent);}
+
+/* ─── CH7: LET'S BUILD ─── */
+#ch7{
+  min-height:100vh;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.build-ghost{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-family:var(--serif);
+  font-size:clamp(5rem,15vw,13rem);
+  font-style:italic;font-weight:200;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(124,139,255,.04);
+  white-space:nowrap;pointer-events:none;user-select:none;
+}
+.build-content{position:relative;max-width:700px;margin:0 auto;}
+.build-chapter-num{
+  font-family:var(--mono);font-size:.6rem;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);opacity:.7;margin-bottom:1.5rem;
+}
+.build-heading{
+  font-family:var(--serif);
+  font-size:clamp(2.5rem,5vw,4.5rem);
+  font-weight:200;line-height:1.1;
+  letter-spacing:-.025em;margin-bottom:1.5rem;
+}
+.build-heading em{font-style:italic;color:var(--accent);}
+.build-sub{
+  font-family:var(--ins);font-size:1rem;
+  color:var(--muted);max-width:480px;
+  margin:0 auto 3rem;line-height:1.8;
+}
+.build-links{
+  display:flex;gap:1rem;
+  justify-content:center;flex-wrap:wrap;
+}
+.bl{
+  font-family:var(--mono);font-size:.65rem;
+  letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;color:var(--text);
+  padding:.8rem 2rem;
+  border:1px solid var(--border);
+  border-radius:3px;
+  transition:border-color .2s,color .2s,background .2s;
+}
+.bl:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-glow);}
+.bl.primary{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#0B0B0F;
+}
+.bl.primary:hover{background:transparent;color:var(--accent);}
+
+/* ─── FOOTER ─── */
+footer{
+  padding:1.75rem 3.5rem;
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--surface);
+}
+footer p{
+  font-family:var(--mono);font-size:.55rem;
+  letter-spacing:.1em;color:var(--muted);
+}
+.footer-sig{
+  font-family:var(--serif);font-style:italic;
+  font-size:.85rem;color:var(--accent);
+}
+
+/* ─── SCROLL REVEAL ─── */
+.r{
+  opacity:0;transform:translateY(24px);
+  transition:opacity .8s cubic-bezier(.23,1,.32,1),transform .8s cubic-bezier(.23,1,.32,1);
+}
+.r.v{opacity:1;transform:translateY(0);}
+.r.d1{transition-delay:.1s;}
+.r.d2{transition-delay:.2s;}
+.r.d3{transition-delay:.3s;}
+.r.d4{transition-delay:.4s;}
+.r.d5{transition-delay:.5s;}
+.r.d6{transition-delay:.6s;}
+
+/* ─── KEYFRAMES ─── */
+@keyframes fu{to{opacity:1;transform:translateY(0);}}
+@keyframes expand{to{transform:scaleX(1);}}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .nav-chapters{gap:1rem;}
+  #status{display:none;}
+  .chapter{padding:5rem 1.5rem 4rem;}
+  #ch1{padding:5rem 1.5rem 4rem;}
+  .origins-grid,.why-layout,.road-layout{grid-template-columns:1fr;gap:2.5rem;}
+  .exp-item{grid-template-columns:40px 1fr;gap:1rem;}
+  .exp-right{display:none;}
+  .worlds-shelf{grid-template-columns:repeat(2,1fr);}
+  .notes-grid{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:.5rem;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- STATUS PANEL -->
+<aside id="status" aria-label="Current status">
+  <div class="status-header">Live Status</div>
+  <div class="status-row">
+    <div class="status-label"><span class="status-dot" aria-hidden="true"></span>Reading</div>
+    <div class="status-value">The Brothers Karamazov</div>
+  </div>
+  <div class="status-row">
+    <div class="status-label"><span class="status-dot" aria-hidden="true"></span>Researching</div>
+    <div class="status-value">Cross-Lingual Sycophancy in LLMs</div>
+  </div>
+  <div class="status-row">
+    <div class="status-label"><span class="status-dot" aria-hidden="true"></span>Playing</div>
+    <div class="status-value">Genshin Impact</div>
+  </div>
+  <div class="status-row">
+    <div class="status-label"><span class="status-dot" aria-hidden="true"></span>Current Goal</div>
+    <div class="status-value">Submit IDEA 2026 Paper</div>
+  </div>
+  <div class="status-row">
+    <div class="status-label">Long-Term</div>
+    <div class="status-value" style="color:var(--accent)">PhD in Explainable AI</div>
+  </div>
+</aside>
+
+<!-- NAV -->
+<nav id="nav" aria-label="Chapters">
+  <a href="#ch1" class="nav-title">Meghanath / Becoming AI</a>
+  <ul class="nav-chapters">
+    <li><a href="#ch1">Origins</a></li>
+    <li><a href="#ch2">Why AI</a></li>
+    <li><a href="#ch3">Experiments</a></li>
+    <li><a href="#ch4">Research</a></li>
+    <li><a href="#ch5">Library</a></li>
+    <li><a href="#ch6">The Road</a></li>
+    <li><a href="#ch7">Build</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════ CHAPTER 1 — ORIGINS ══════════════════════════ -->
+<section id="ch1" class="chapter">
+  <div class="origins-ghost" aria-hidden="true">Origins</div>
+
+  <div class="origins-grid">
+    <div>
+      <p class="ch1-eyebrow">Chapter 01 — Origins</p>
+      <h1 class="ch1-heading">
+        A city of<br>
+        temples, dust,<br>
+        and <em>ancient text</em>
+      </h1>
+    </div>
+    <div>
+      <div class="ch1-body">
+        <p>
+          Tirupati raised me on the sound of Sanskrit at 5 AM and pilgrimage traffic by noon. 
+          Growing up there teaches you that language is never neutral — it carries devotion, 
+          history, and the weight of whoever speaks it.
+        </p>
+        <p>
+          I'm Aladurthi Sai Meghanath. I'm in my final year of MCA in Artificial Intelligence 
+          at Amrita Vishwa Vidyapeetham. I'm Telugu first, coder second, 
+          researcher third — and somewhere in that ordering, this whole thing makes sense.
+        </p>
+        <p>
+          I chose an unconventional path: online MCA when no in-state alternative existed, 
+          a dropped VIT seat due to finances, a Python internship that taught me production is unforgiving. 
+          None of it was a detour. All of it was curriculum.
+        </p>
+      </div>
+      <div class="ch1-coords">
+        <div class="coord">
+          <strong>Origin</strong>
+          Tirupati, AP
+        </div>
+        <div class="coord">
+          <strong>Currently</strong>
+          Hyderabad
+        </div>
+        <div class="coord">
+          <strong>Graduating</strong>
+          August 2026
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-cue">
+    <div class="scroll-bar"></div>
+    <span class="scroll-txt">Turn the page</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════ CHAPTER 2 — WHY AI ══════════════════════════ -->
+<section id="ch2" class="chapter">
+  <p class="chapter-num r">Chapter 02 — Why AI</p>
+  <div class="chapter-divider"></div>
+
+  <div class="why-layout">
+    <div>
+      <h2 class="why-statement r">
+        I didn't want to <em>apply</em> AI.<br>
+        I wanted to understand what it<br>
+        <span class="hl">fails to understand</span> — and fix it.
+      </h2>
+      <div class="why-prose r d2" style="margin-top:2.5rem;">
+        <p>
+          Most NLP systems do fine in English. They stumble in Hindi. 
+          They go silent in Telugu. They have no register for the way a 
+          code-switched Tenglish sentence carries meaning that neither 
+          language alone could hold.
+        </p>
+        <p>
+          That gap is the research question I keep returning to. 
+          Not benchmarks on GLUE. Not leaderboard chasing. 
+          The question of what language is — pragmatics, not just syntax — 
+          and whether a model can be made to care about the difference.
+        </p>
+        <p>
+          Explainability compounds this. A model that can't say why it 
+          said something is a model I don't trust. I want to build systems 
+          with legible reasoning — especially in domains and languages 
+          where the stakes of a silent error are real.
+        </p>
+      </div>
+    </div>
+    <div class="why-sidebar r d3">
+      <div class="why-card">
+        <p class="why-card-label">Core Interest</p>
+        <p class="why-card-text">Multilingual &amp; Indic NLP — Telugu, Hindi, code-switching</p>
+      </div>
+      <div class="why-card">
+        <p class="why-card-label">Core Interest</p>
+        <p class="why-card-text">Explainable AI — models that surface their own reasoning</p>
+      </div>
+      <div class="why-card">
+        <p class="why-card-label">Core Interest</p>
+        <p class="why-card-text">Foundation model behaviour — sycophancy, bias, alignment</p>
+      </div>
+      <div class="why-card">
+        <p class="why-card-label">Convergence Interest</p>
+        <p class="why-card-text">Computational Humanities — cultural AI, narrative, memory</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ CHAPTER 3 — EXPERIMENTS ══════════════════════════ -->
+<section id="ch3" class="chapter">
+  <p class="chapter-num r">Chapter 03 — Experiments</p>
+  <div class="chapter-divider r d1"></div>
+
+  <div class="exp-list">
+
+    <div class="exp-item r">
+      <div class="exp-n">E01</div>
+      <div>
+        <h3 class="exp-title">AI News Analyzer</h3>
+        <p class="exp-desc">
+          Dual-layer sentiment analysis on live articles. newspaper4k extracts; 
+          DistilBERT classifies semantic tone. Built to show political charge and 
+          emotional register at a glance — what the headline hides, the model surfaces.
+        </p>
+      </div>
+      <div class="exp-right">
+        <div class="exp-tech">
+          <span class="pill">DistilBERT</span>
+          <span class="pill">newspaper4k</span>
+          <span class="pill">FastAPI</span>
+          <span class="pill">HuggingFace</span>
+        </div>
+        <p class="exp-tag">NLP / Production</p>
+      </div>
+    </div>
+
+    <div class="exp-item r d1">
+      <div class="exp-n">E02</div>
+      <div>
+        <h3 class="exp-title">Explainable Cloud AI Monitor</h3>
+        <p class="exp-desc">
+          Real-time monitoring of cloud ML pipelines with LIME and SHAP surfaced 
+          at inference time. Not just "what did the model predict" — 
+          "which features drove this, and should you trust it."
+        </p>
+      </div>
+      <div class="exp-right">
+        <div class="exp-tech">
+          <span class="pill">SHAP</span>
+          <span class="pill">LIME</span>
+          <span class="pill">Streamlit</span>
+          <span class="pill">GCP</span>
+        </div>
+        <p class="exp-tag">XAI / Cloud</p>
+      </div>
+    </div>
+
+    <div class="exp-item r d2">
+      <div class="exp-n">E03</div>
+      <div>
+        <h3 class="exp-title">LLM Sycophancy Probe</h3>
+        <p class="exp-desc">
+          Do GPT-4o, Gemini, Mistral bend differently to social pressure 
+          in Hindi vs Hinglish vs English? Custom adversarial evaluation harness. 
+          Results destined for IDEA 2026. The answer so far: yes, and it's not subtle.
+        </p>
+      </div>
+      <div class="exp-right">
+        <div class="exp-tech">
+          <span class="pill">GPT-4o</span>
+          <span class="pill">Gemini</span>
+          <span class="pill">Mistral</span>
+          <span class="pill">Python</span>
+        </div>
+        <p class="exp-tag">Research / Active</p>
+      </div>
+    </div>
+
+    <div class="exp-item r d3">
+      <div class="exp-n">E04</div>
+      <div>
+        <h3 class="exp-title">Chatbot Evaluation Framework</h3>
+        <p class="exp-desc">
+          Major Project (21CSA699A): extending an educational chatbot with 
+          BLEU, ROUGE, and semantic similarity metrics. Deploying to HuggingFace Spaces 
+          for public access and reproducible eval. Interim: June 19. Final: July 24.
+        </p>
+      </div>
+      <div class="exp-right">
+        <div class="exp-tech">
+          <span class="pill">Transformers</span>
+          <span class="pill">Gradio</span>
+          <span class="pill">HF Spaces</span>
+          <span class="pill">BLEU/ROUGE</span>
+        </div>
+        <p class="exp-tag">Major Project</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════ CHAPTER 4 — RESEARCH NOTES ══════════════════════════ -->
+<section id="ch4" class="chapter">
+  <p class="chapter-num r">Chapter 04 — Research Notes</p>
+  <div class="chapter-divider r d1"></div>
+
+  <div class="notes-grid">
+
+    <div class="note-card r">
+      <div class="note-status"><span class="note-dot"></span>Active &nbsp;·&nbsp; IDEA 2026</div>
+      <h3 class="note-title">Cross-lingual Sycophancy in Large Language Models</h3>
+      <p class="note-body">
+        Measuring how LLMs change their answers under social pressure — agreement pressure, 
+        flattery, persistence — across Hindi, Hinglish, and English. 
+        The hypothesis: sycophancy is language-contingent, not model-global.
+      </p>
+      <p class="note-collab">with Anuj Gupta</p>
+    </div>
+
+    <div class="note-card r d1">
+      <div class="note-status"><span class="note-dot"></span>Active &nbsp;·&nbsp; IDEA 2026</div>
+      <h3 class="note-title">Telugu / Tenglish NLP: Pragmatics & Code-Switching</h3>
+      <p class="note-body">
+        Characterizing code-switched Telugu–English on social media. 
+        Tasks: sentiment, named entity recognition, pragmatic intent. 
+        The gap isn't data — it's the framework to understand what the data is doing.
+      </p>
+      <p class="note-collab">with Dr. Thushara M.G., Amrita NLP Lab</p>
+    </div>
+
+    <div class="note-card r d2">
+      <div class="note-status"><span class="note-dot inactive"></span>Interest &nbsp;·&nbsp; Long horizon</div>
+      <h3 class="note-title">Computational Humanities × Interactive Narrative</h3>
+      <p class="note-body">
+        Can foundation models carry the weight of non-Western narrative traditions? 
+        The intersection of cultural AI and storytelling — how a model trained on 
+        English-dominant data handles a Telugu folktale's structure.
+      </p>
+      <p class="note-collab">Self-directed, seeking collaborators</p>
+    </div>
+
+    <div class="note-phd-banner r d3">
+      <div class="note-phd-icon">🎌</div>
+      <div>
+        <p class="note-phd-label">Long-term target</p>
+        <p class="note-phd-text">MEXT Scholarship — PhD in Japan, 2027</p>
+        <p class="note-body" style="margin-top:.5rem;font-size:.82rem;">
+          Targeting labs in multilingual NLP and Explainable AI. 
+          Not to fine-tune on top of existing systems — to build from first principles.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════ CHAPTER 5 — THE LIBRARY ══════════════════════════ -->
+<section id="ch5" class="chapter">
+  <p class="chapter-num r">Chapter 05 — The Library</p>
+  <div class="chapter-divider r d1"></div>
+
+  <p class="library-intro r d2">
+    The portfolio asks for skills and projects. The library is what's underneath them. 
+    Every spine is a debt to a world I want to understand before I ask a machine to model it.
+  </p>
+
+  <div class="worlds-shelf r d3">
+    <div class="shelf-item">
+      <span class="shelf-glyph">📖</span>
+      <p class="shelf-cat">Currently Reading</p>
+      <p class="shelf-title">The Brothers Karamazov</p>
+      <p class="shelf-body">Dostoevsky writing about doubt, faith, and the moral weight of a single question. Somewhere in there is a model of human reasoning I keep returning to.</p>
+    </div>
+    <div class="shelf-item">
+      <span class="shelf-glyph">🎮</span>
+      <p class="shelf-cat">Open Worlds</p>
+      <p class="shelf-title">Genshin · HSR · WuWa</p>
+      <p class="shelf-body">I'm interested in how gacha open worlds build narrative scaffolding — reward loops, lore delivery, emergent player storytelling. It's applied dialogue design.</p>
+    </div>
+    <div class="shelf-item">
+      <span class="shelf-glyph">✍️</span>
+      <p class="shelf-cat">Writing</p>
+      <p class="shelf-title">Telugu & English Verse</p>
+      <p class="shelf-body">Writing is where I notice what language actually is. Rhythm before syntax. Intention before token. The poems are rough and I keep them that way.</p>
+    </div>
+    <div class="shelf-item">
+      <span class="shelf-glyph">🍳</span>
+      <p class="shelf-cat">Kitchen</p>
+      <p class="shelf-title">South Indian Vegetarian</p>
+      <p class="shelf-body">Cooked from scratch. There is something about reducing a sambar that is not unlike debugging a training loop — iterative, patient, impossible to rush.</p>
+    </div>
+    <div class="shelf-item">
+      <span class="shelf-glyph">🔭</span>
+      <p class="shelf-cat">Curiosity</p>
+      <p class="shelf-title">Language Before Literacy</p>
+      <p class="shelf-body">How did oral traditions encode complex philosophy before writing systems? How do writing systems shape thought? These are questions NLP rarely asks.</p>
+    </div>
+    <div class="shelf-item">
+      <span class="shelf-glyph">🏔️</span>
+      <p class="shelf-cat">Building</p>
+      <p class="shelf-title">Hardcover Library</p>
+      <p class="shelf-body">Philosophy, literature, poetry. Accumulated spine by spine. Owning a book is a commitment to the world it describes — one I take seriously.</p>
+    </div>
+  </div>
+
+  <div class="library-verse r d4">
+    <blockquote>
+      "The model does not know what it speaks.<br>
+      I want to be the one who teaches it<br>
+      what a word weighs when it's in Telugu —<br>
+      when it carries a mother's particular silence."
+    </blockquote>
+    <cite>— personal notes, March 2026</cite>
+  </div>
+</section>
+
+<!-- ══════════════════════════ CHAPTER 6 — THE ROAD ══════════════════════════ -->
+<section id="ch6" class="chapter">
+  <p class="chapter-num r">Chapter 06 — The Road to PhD</p>
+  <div class="chapter-divider r d1"></div>
+
+  <div class="road-layout">
+    <div class="road-timeline r d2">
+
+      <div class="road-stop active">
+        <p class="road-date">2026 — ongoing</p>
+        <p class="road-title">Final Year MCA (AI), Amrita Vishwa Vidyapeetham</p>
+        <p class="road-desc">Two IDEA 2026 papers in parallel. IBM AI Engineer shortlist. Major Project deploy to HuggingFace Spaces. Compute arriving: Lenovo LOQ.</p>
+      </div>
+
+      <div class="road-stop">
+        <p class="road-date">2025</p>
+        <p class="road-title">Google Cloud Career Launchpad — Generative AI Leader</p>
+        <p class="road-desc">~66 skill badges. ADK Agent skill badge. Certificate ID: zWEVW7zc. The year production AI became concrete instead of theoretical.</p>
+      </div>
+
+      <div class="road-stop">
+        <p class="road-date">2024 — 2025</p>
+        <p class="road-title">MCA begins. Research begins.</p>
+        <p class="road-desc">Met Dr. Thushara, Dr. Premjith, Dr. Soman K.P. First real NLP projects. Learned what rigour looks like when someone who has it is watching.</p>
+      </div>
+
+      <div class="road-stop">
+        <p class="road-date">Jan – May 2024</p>
+        <p class="road-title">Python Full Stack Intern, Sattava Infotech</p>
+        <p class="road-desc">First production code. First taste of deadlines that don't move.</p>
+      </div>
+
+      <div class="road-stop">
+        <p class="road-date">2021 – 2024</p>
+        <p class="road-title">BCA in AI & Data Science, SDHR / SVU</p>
+        <p class="road-desc">Started three habits that stuck: Python, the library, cooking. CGPA 6.63 in a system that measured the wrong things.</p>
+      </div>
+
+    </div>
+
+    <div class="road-phd r d4">
+      <p class="road-phd-label">Destination</p>
+      <p class="road-phd-heading">PhD in Japan —<br>MEXT, 2027</p>
+      <p class="road-phd-body">
+        Not the fastest path. The right one. MEXT scholarship. 
+        Labs working on multilingual NLP and Explainable AI.
+        The goal isn't to fine-tune — it's to build foundations.
+      </p>
+      <div class="road-phd-flags">
+        <p class="road-flag">Multilingual NLP (Indic, low-resource)</p>
+        <p class="road-flag">Explainable AI in high-stakes domains</p>
+        <p class="road-flag">Computational Humanities crossover</p>
+        <p class="road-flag">Open to IISc / IIT Madras for interim</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ CHAPTER 7 — LET'S BUILD ══════════════════════════ -->
+<section id="ch7" class="chapter">
+  <div class="build-ghost" aria-hidden="true">hello</div>
+  <div class="build-content">
+    <p class="build-chapter-num r">Chapter 07 — Let's Build Something</p>
+    <h2 class="build-heading r d1">
+      Open to research,<br>
+      roles, and <em>rare ideas</em>
+    </h2>
+    <p class="build-sub r d2">
+      Finishing MCA August 2026. Actively looking for research internships, 
+      AI engineering roles, and PhD collaborators in multilingual NLP and Explainable AI. 
+      If you're building something that needs language to actually matter — let's talk.
+    </p>
+    <div class="build-links r d3">
+      <a href="https://github.com/SaiMeghanath" target="_blank" rel="noopener" class="bl">GitHub ↗</a>
+      <a href="https://linkedin.com/in/meghanath03" target="_blank" rel="noopener" class="bl">LinkedIn ↗</a>
+      <a href="mailto:meghanath@example.com" class="bl primary">Say hello →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Aladurthi Sai Meghanath &nbsp;·&nbsp; Tirupati → Hyderabad → wherever next</p>
+  <span class="footer-sig">Becoming AI.</span>
+</footer>
+
+<script>
+// Cursor
+const cur = document.getElementById('cur');
+const ring = document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function tick(){
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+  rx+=(mx-rx)*.1;ry+=(my-ry)*.1;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(tick);
+})();
+document.querySelectorAll('a,button,.exp-item,.note-card,.shelf-item,.world-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('h'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('h'));
+});
+
+// Nav scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('s',window.scrollY>50);
+});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');obs.unobserve(e.target);}});
+},{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.r').forEach(el=>obs.observe(el));
+
+// Status panel — hide when on ch7
+const statusEl=document.getElementById('status');
+const ch7=document.getElementById('ch7');
+const hideObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>statusEl.classList.toggle('hidden',e.isIntersecting));
+},{threshold:.2});
+hideObs.observe(ch7);
+
+// Parallax ghost text
+const og=document.querySelector('.origins-ghost');
+window.addEventListener('scroll',()=>{
+  if(og)og.style.transform=`translateY(calc(-50% + ${window.scrollY*.08}px))`;
+});
+</script>
+</body>
+</html>

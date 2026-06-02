@@ -1,0 +1,66 @@
+[
+  {
+    "id": "B01",
+    "title": "The Brothers Karamazov",
+    "author": "Fyodor Dostoevsky",
+    "isbn": "9780374528379",
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9780374528379-L.jpg",
+    "note": "Dostoevsky's exploration of contradiction, faith, and moral weight shaped how I think about human complexity — and why reducing minds to logic is a mistake."
+  },
+  {
+    "id": "B02",
+    "title": "White Nights",
+    "author": "Fyodor Dostoevsky",
+    "isbn": "9780140449228",
+    "coverUrl": "/covers/whitenights.png",
+    "note": "Taught me that longing and imagination are not weakness. The dreamer is not wrong — just early."
+  },
+  {
+    "id": "B03",
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "isbn": "9780061122415",
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9780061122415-L.jpg",
+    "note": "The first book that made me believe an unconventional path was still a path."
+  },
+  {
+    "id": "B04",
+    "title": "మహా ప్రస్థానం",
+    "author": "Sri Sri",
+    "isbn": "",
+    "coverUrl": "/covers/mahaprasthanam.jpg",
+    "note": "Telugu revolutionary poetry. Proof that language carries rebellion, beauty, and identity all at once."
+  },
+  {
+    "id": "B05",
+    "title": "Thus Spoke Zarathustra",
+    "author": "Friedrich Nietzsche",
+    "isbn": "9780140441185",
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9780140441185-L.jpg",
+    "note": "On becoming. On not waiting for permission to think differently. I return to it every year."
+  },
+  {
+    "id": "B06",
+    "title": "Man and His Symbols",
+    "author": "Carl Jung",
+    "isbn": "9780440351832",
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9780440351832-L.jpg",
+    "note": "Opened the door between structure and meaning — the same door I'm trying to find in NLP."
+  },
+  {
+    "id": "B07",
+    "title": "Gödel, Escher, Bach",
+    "author": "Douglas Hofstadter",
+    "isbn": "9780465026562",
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9780465026562-L.jpg",
+    "note": "Introduced me to self-reference, representation, and the strange loop between symbols and intelligence."
+  },
+  {
+    "id": "B08",
+    "title": "Was I Ever Enough?",
+    "author": "Yash Jain",
+    "isbn": "9789390440962",
+    "coverUrl": "/covers/wasieverenough.png",
+    "note": "Raw, honest, contemporary. A reminder that introspection is not indulgence — it is maintenance."
+  }
+]

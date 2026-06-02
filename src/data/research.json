@@ -1,0 +1,38 @@
+[
+  {
+    "id": "R01",
+    "title": "Cross-Lingual Sycophancy in Large Language Models",
+    "status": "Active",
+    "target": "IDEA 2026",
+    "summary": "Do LLMs capitulate to user opinion differently when prompted in Hindi or Hinglish vs English? Building custom adversarial prompt sets to measure linguistic shifts in model sycophancy.",
+    "collaborators": "with Anuj Gupta",
+    "progress": 85
+  },
+  {
+    "id": "R02",
+    "title": "Telugu / Tenglish NLP: Pragmatics & Code-Switching",
+    "status": "Active",
+    "target": "IDEA 2026",
+    "summary": "Exploring downstream intent classification, named entity recognition, and sentiment classification on highly colloquial, code-switched social media text in Telugu-English.",
+    "collaborators": "with Dr. Thushara M.G., Amrita NLP Lab",
+    "progress": 60
+  },
+  {
+    "id": "R03",
+    "title": "Computational Humanities × Interactive Narrative",
+    "status": "Exploratory",
+    "target": "Long Horizon",
+    "summary": "Exploring structural narrative biases in foundation models. How do LLMs scaffold folklore from Dravidian cultures vs Western paradigms when generating stories?",
+    "collaborators": "Self-directed, seeking collaborators",
+    "progress": 25
+  },
+  {
+    "id": "R04",
+    "title": "Explainable AI in Multilingual Societies",
+    "status": "Long-Term",
+    "target": "PhD Application",
+    "summary": "Designing locally interpretable explanations (e.g. SHAP, LIME frameworks) for non-English speakers. Surface model reasoning triggers transparently in low-resource environments.",
+    "collaborators": "Seeking advisors & PhD labs",
+    "progress": 10
+  }
+]

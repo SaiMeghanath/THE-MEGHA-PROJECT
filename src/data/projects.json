@@ -1,0 +1,42 @@
+[
+  {
+    "id": "E01",
+    "title": "AI News Analyzer",
+    "problem": "Analyzing emotional bias and political slant in live media is computationally heavy and often lacks granularity beyond simple binary classification.",
+    "approach": "Built a dual-layer sentiment analysis pipeline using newspaper4k for robust text extraction and a fine-tuned DistilBERT model for semantic classifying. Surfaced metrics at scale using a FastAPI backend.",
+    "tech": ["DistilBERT", "newspaper4k", "FastAPI", "HuggingFace"],
+    "status": "Implemented",
+    "github": "https://github.com/SaiMeghanath/news-analyzer-nlp",
+    "demo": "https://huggingface.co/spaces/SaiMeghanath/news-analyzer-nlp"
+  },
+  {
+    "id": "E02",
+    "title": "Explainable Cloud AI Monitor",
+    "problem": "Production machine learning models in cloud pipelines operate as black boxes, making inference-time debugging difficult for DevOps engineers.",
+    "approach": "Surfaced real-time explanations for tabular and text models at inference time using SHAP and LIME. Configured an interactive dashboard in Streamlit running on Google Cloud Platform to display localized feature importances.",
+    "tech": ["SHAP", "LIME", "Streamlit", "GCP"],
+    "status": "Prototype",
+    "github": "https://github.com/SaiMeghanath/explainable-cloud-ai-monitor",
+    "demo": null
+  },
+  {
+    "id": "E03",
+    "title": "Cross-Lingual LLM Sycophancy Research",
+    "problem": "Assessing how state-of-the-art chat models capitulate to implicit user bias is difficult to evaluate systematically across multiple languages.",
+    "approach": "Designed an automated evaluation harness with adversarial inputs targeting user flattery and opinion shifts. Programmatically queried GPT-4o, Gemini, and Mistral API endpoints to compile behavioral statistics.",
+    "tech": ["GPT-4o", "Gemini", "Mistral", "Python"],
+    "status": "Active Research",
+    "github": "https://github.com/SaiMeghanath/llm-sycophancy-crosslingual",
+    "demo": "Research In Progress (IDEA 2026 Target)"
+  },
+  {
+    "id": "E04",
+    "title": "AI Mental Health Chatbot",
+    "problem": "Traditional mental health resources lack immediate accessibility, while standard chatbot architectures often fail to provide empathetic, context-aware, and safe supportive dialogues.",
+    "approach": "Engineered an AI-driven mental health support chatbot as a major and minor MCA project. Implemented fine-tuned empathetic response models and safety boundary filters to ensure supportive, constructive interactions.",
+    "tech": ["Python", "Transformers", "NLP", "Empathetic AI"],
+    "status": "Implemented",
+    "github": "https://github.com/SaiMeghanath/AI-Mental-Health-Chatbot",
+    "demo": null
+  }
+]

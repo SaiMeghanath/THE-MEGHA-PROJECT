@@ -1,0 +1,198 @@
+[
+  {
+    "id": "center",
+    "label": "ALADURTHI SAI MEGHANATH",
+    "category": "center",
+    "details": {
+      "heading": "Aladurthi Sai Meghanath",
+      "type": "Research Timeline OS",
+      "timeline": [
+        {
+          "label": "2021",
+          "text": "Began BCA degree at Sri Venkateswara University (SDHR College)."
+        },
+        {
+          "label": "2024",
+          "text": "Started MCA in AI at Amrita Vishwa Vidyapeetham."
+        }
+      ],
+      "current": "Researching bilingual NLP pragmatics and low-resource Indic language alignment."
+    }
+  },
+  {
+    "id": "nlp",
+    "label": "NLP",
+    "category": "core",
+    "details": {
+      "heading": "Natural Language Processing",
+      "type": "Primary Research Domain",
+      "timeline": [
+        {
+          "label": "2022",
+          "text": "First encountered NLP concepts during BCA AI & Data Science coursework."
+        },
+        {
+          "label": "2025",
+          "text": "Built AI News Analyzer using DistilBERT, newspaper4k, FastAPI, and HuggingFace tools."
+        }
+      ],
+      "current": "Multilingual NLP, code-switching, pragmatics, and cross-lingual evaluation."
+    }
+  },
+  {
+    "id": "xai",
+    "label": "Explainable AI",
+    "category": "core",
+    "details": {
+      "heading": "Explainable AI",
+      "type": "Research Priority",
+      "timeline": [
+        {
+          "label": "2025",
+          "text": "Explored SHAP and LIME while building Explainable Cloud AI Monitor."
+        },
+        {
+          "label": "2025",
+          "text": "Developed model explanation dashboards using Streamlit and Google Cloud."
+        }
+      ],
+      "current": "Research interest in explainability for multilingual AI systems."
+    }
+  },
+  {
+    "id": "ai",
+    "label": "Artificial Intelligence",
+    "category": "core",
+    "details": {
+      "heading": "Artificial Intelligence",
+      "type": "Core Specialization",
+      "timeline": [
+        {
+          "label": "2022",
+          "text": "Completed AWS Academy Machine Learning Foundations."
+        },
+        {
+          "label": "2024",
+          "text": "Started MCA specialization in Artificial Intelligence."
+        }
+      ],
+      "current": "Focused on NLP, Explainable AI, and LLM evaluation."
+    }
+  },
+  {
+    "id": "research",
+    "label": "Research",
+    "category": "core",
+    "details": {
+      "heading": "Academic Research",
+      "type": "Career Trajectory",
+      "timeline": [
+        {
+          "label": "2025",
+          "text": "Transitioned from project-building toward research-oriented work."
+        },
+        {
+          "label": "2026",
+          "text": "Began IDEA 2026 collaborations and multilingual evaluation studies."
+        }
+      ],
+      "current": "Preparing research publications and PhD pathway."
+    }
+  },
+  {
+    "id": "lit",
+    "label": "Literature",
+    "category": "crossover",
+    "details": {
+      "heading": "Literature",
+      "type": "Intellectual Horizon",
+      "timeline": [
+        {
+          "label": "2024",
+          "text": "Started building a long-term personal hardcover library."
+        }
+      ],
+      "current": "Reading classic literature, philosophy, and computational humanities texts."
+    }
+  },
+  {
+    "id": "poetry",
+    "label": "Poetry",
+    "category": "crossover",
+    "details": {
+      "heading": "Poetry",
+      "type": "Creative Anchor",
+      "timeline": [
+        {
+          "label": "Early Interest",
+          "text": "Writing and preserving original poetry as a personal creative practice."
+        }
+      ],
+      "current": "Continues to influence language-focused research interests."
+    }
+  },
+  {
+    "id": "ch",
+    "label": "Computational Humanities",
+    "category": "crossover",
+    "details": {
+      "heading": "Computational Humanities",
+      "type": "Interdisciplinary Horizon",
+      "timeline": [
+        {
+          "label": "2025",
+          "text": "Began connecting literature, language, and AI research interests."
+        }
+      ],
+      "current": "Exploring how culture, narrative, and language interact with AI systems."
+    }
+  },
+  {
+    "id": "cloud",
+    "label": "Cloud Computing",
+    "category": "core",
+    "details": {
+      "heading": "Cloud Computing",
+      "type": "Engineering Foundation",
+      "timeline": [
+        {
+          "label": "2025",
+          "text": "Worked with Google Cloud, Vertex AI, and cloud-based AI workflows."
+        }
+      ],
+      "current": "Using cloud infrastructure for AI experimentation."
+    }
+  },
+  {
+    "id": "dl",
+    "label": "Deep Learning",
+    "category": "core",
+    "details": {
+      "heading": "Deep Learning",
+      "type": "Neural Infrastructure",
+      "timeline": [
+        {
+          "label": "2024",
+          "text": "Began studying neural networks and transformer-based NLP models."
+        }
+      ],
+      "current": "Applied through NLP projects and multilingual LLM evaluation."
+    }
+  },
+  {
+    "id": "multilingual-ai",
+    "label": "Multilingual AI",
+    "category": "core",
+    "details": {
+      "heading": "Multilingual AI",
+      "type": "Alignment Audit Focus",
+      "timeline": [
+        {
+          "label": "2026",
+          "text": "Focused research direction through IDEA 2026 projects."
+        }
+      ],
+      "current": "Cross-lingual sycophancy, code-switching, and multilingual evaluation."
+    }
+  }
+]

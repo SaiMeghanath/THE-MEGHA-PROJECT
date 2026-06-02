@@ -1,0 +1,33 @@
+{
+  "name": "Aladurthi Sai Meghanath",
+  "shortName": "Megha",
+  "subtitle": "Researching Language. Building AI. Learning Continuously.",
+  "location": "Tirupati, Andhra Pradesh, India",
+  "activeDegree": {
+    "title": "MCA (Artificial Intelligence)",
+    "institution": "Amrita Vishwa Vidyapeetham",
+    "timeline": "2024 — 2026",
+    "details": "Focusing on Multilingual NLP and Explainable AI."
+  },
+  "completedDegree": {
+    "title": "BCA (Artificial Intelligence & Data Science)",
+    "institution": "Sri Venkateswara University",
+    "details": "Affiliated Institution: SDHR Degree College",
+    "graduated": "2024",
+    "cgpa": "6.63 / 10"
+  },
+  "careerGoal": "PhD in Artificial Intelligence & Multilingual NLP",
+  "skills": {
+    "languages": ["Python", "R", "SQL"],
+    "machineLearning": ["Deep Learning", "Transformers", "Pytorch", "Scikit-Learn"],
+    "nlp": ["Explainable AI (XAI)", "SHAP", "LIME", "Multilingual LLMs", "Code-Switching"],
+    "cloud": ["Google Cloud", "Vertex AI", "AWS SageMaker"]
+  },
+  "socials": {
+    "github": "https://github.com/SaiMeghanath",
+    "linkedin": "https://www.linkedin.com/in/meghanath03/",
+    "googleDev": "https://g.dev/saimeghanath",
+    "email": "meghanath03@example.com",
+    "resume": "/assets/resume.pdf"
+  }
+}

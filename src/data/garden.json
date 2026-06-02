@@ -1,0 +1,50 @@
+[
+  {
+    "id": "G01",
+    "title": "Language as an Oral Memory Machine",
+    "category": "Language",
+    "maturity": "Bud",
+    "updated": "May 2026",
+    "versions": [
+      "v1 (Jan 2026): Initial notes on how Sanskrit chanting uses specific rhythms (chandas) to guarantee error-free replication across oral generations.",
+      "v2 (May 2026): Drawn parallels to modern error-correcting codes. Autoregressive language modeling relies on local token probabilities; oral traditions relied on global metric structures (rhythm/meter) to ensure stability over centuries."
+    ],
+    "content": "Why did ancient traditions use complex poetic meters (chandas) for scientific and philosophical texts? In oral societies, rhythm functioned exactly like parity bits in digital storage. If a line was chanted with a syllable count error, the structural meter broke instantly, alerting the chanter. In contrast, modern LLMs generate text token-by-token without this global structural metric framework, making hallucinations highly probable and silent. Can we build models that integrate global metric structures to constrain hallucinations?"
+  },
+  {
+    "id": "G02",
+    "title": "The Weight of Dravidian Silence",
+    "category": "Poetry & NLP",
+    "maturity": "Seed",
+    "updated": "March 2026",
+    "versions": [
+      "v1 (March 2026): Noticing that translated emotional data completely strips away structural silences present in Telugu sentence frames."
+    ],
+    "content": "In Telugu, what is *unsaid* often holds more semantic weight than what is explicitly spoken. Standard sentiment analysis assumes that emotion is proportional to positive or negative token density. But in low-resource literary languages, emotion is encoded in structural ellipses (the omission of expected pronouns or auxiliary verbs to signal respect, grief, or tension). If a model is trained exclusively on explicit English-like syntax structures, it remains linguistically deaf to Dravidian pragmatics."
+  },
+  {
+    "id": "G03",
+    "title": "Explainability as a Social Dialogue",
+    "category": "Explainable AI",
+    "maturity": "Evergreen",
+    "updated": "June 2026",
+    "versions": [
+      "v1 (Oct 2025): Explored LIME/SHAP for tabular pipelines. Realized simple bar charts mean nothing to operators.",
+      "v2 (Feb 2026): Attempted translation of SHAP attributions into natural language explanations.",
+      "v3 (June 2026): Synthesized the 'Social Dialogue' principle: an explanation is not a static mathematical vector. It is a communicative act. It must adjust its register based on the listener's background."
+    ],
+    "content": "Most XAI research is math-heavy (calculating cooperative game theory values). But in high-stakes fields like clinical medicine or local administrative decisions, a feature importance chart is unhelpful. True explainability is conversational. A system should surface its reasoning by engaging in interactive dialogue, answering counterfactual questions ('Why not X?') and adapting its lexicon. We should not just build explanations; we must build explainers."
+  },
+  {
+    "id": "G04",
+    "title": "The Journey to Tokyo: Choosing the Scenic Path",
+    "category": "PhD Journey",
+    "maturity": "Bud",
+    "updated": "April 2026",
+    "versions": [
+      "v1 (Dec 2025): Deciding between corporate placements and long-term research prep.",
+      "v2 (April 2026): Mapping out the MEXT scholarship timeline. Resolving to embrace a slower, more rigorous academic trajectory."
+    ],
+    "content": "Many peers look at an online MCA or delayed placement as a setback. I see it as a structural design choice. Selecting the MEXT research path means spending a year on intensive language training and first-principles study before even starting a dissertation. It is not the fastest route. But if you want to build systems that will be relevant ten years from now, you cannot rush the foundation."
+  }
+]

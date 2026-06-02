@@ -1,0 +1,60 @@
+[
+  {
+    "id": "T01",
+    "years": "2021 – 2024",
+    "title": "BCA in AI & Data Science",
+    "subtitle": "Sri Venkateswara University",
+    "description": "Began exploring Python, statistics, and foundational database systems. Started my personal classics library and developed a strong interest in understanding how human language operates computationally.",
+    "milestone": true,
+    "state": "completed"
+  },
+  {
+    "id": "T02",
+    "years": "2024 – 2026",
+    "title": "MCA in Artificial Intelligence",
+    "subtitle": "Amrita Vishwa Vidyapeetham",
+    "description": "Shifted focus entirely towards core NLP and machine learning. Re-engaged with academic research, meeting mentors who taught me computational rigour and research methodologies.",
+    "milestone": true,
+    "state": "active"
+  },
+  {
+    "id": "T03",
+    "years": "2025",
+    "title": "Google Cloud Computing Foundations",
+    "subtitle": "Google Cloud Career Launchpad — Cloud & Infrastructure Track",
+    "description": "Completed hands-on cloud infrastructure training covering Compute Engine, Cloud Run, Cloud Functions, BigQuery, networking, and foundational machine learning workflows on Google Cloud. Earned the Google Cloud Computing Foundations certificate and multiple verified cloud skill badges.",
+    "milestone": true,
+    "state": "completed",
+    "link": "https://www.skills.google/public_profiles/5400c633-4823-4d59-88ce-7566a29e70a9",
+    "linkText": "View Credential"
+  },
+  {
+    "id": "T04",
+    "years": "2026",
+    "title": "Google Cloud Generative AI Leader Track",
+    "subtitle": "Google Cloud Career Launchpad",
+    "description": "Completed advanced Generative AI coursework covering Prompt Engineering, Gemini APIs, Vertex AI, Retrieval-Augmented Generation (RAG), Responsible AI, AI Agents, and Agent Development Kit (ADK) workflows. Earned multiple Google Cloud skill badges and programme certification through hands-on labs and projects.",
+    "milestone": true,
+    "state": "completed",
+    "link": "https://www.skills.google/public_profiles/734920db-148f-4db1-b404-7637af7e2da3",
+    "linkText": "View Credential"
+  },
+  {
+    "id": "T05",
+    "years": "2026",
+    "title": "Research Papers & IDEA 2026",
+    "subtitle": "Bilingual NLP & Model Auditing",
+    "description": "Active research collaboration focusing on bilingual Dravidian NLP pragmatics and multilingual language model evaluation. Preparing experimental manuscripts and prompt-audit datasets targeted for IDEA 2026 venues.",
+    "milestone": true,
+    "state": "active"
+  },
+  {
+    "id": "T06",
+    "years": "Future",
+    "title": "PhD Candidate & Multilingual Systems Builder",
+    "subtitle": "Targeting MEXT Scholarship, Tokyo (2027)",
+    "description": "Aiming to join a dedicated research laboratory working in multilingual NLP and explainable AI. The long-term goal is to build trustworthy, linguistically robust systems that perform reliably in low-resource environments.",
+    "milestone": true,
+    "state": "planned"
+  }
+]

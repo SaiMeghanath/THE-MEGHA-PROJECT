@@ -1,0 +1,36 @@
+{
+  "lastUpdated": "June 2026",
+  "focus": "Finishing my MCA degree while completing research drafts for IDEA 2026 conference tracks.",
+  "research": [
+    "Compiling empirical evaluations of alignment behaviors across Hindi and English prompts.",
+    "Formulating a structured taxonomy of code-switched semantic failures."
+  ],
+  "reading": [
+    "Dostoevsky's 'The Brothers Karamazov' (nearing the final chapters).",
+    "Recent preprints on gradient interpretation vectors in low-resource setups."
+  ],
+  "writing": [
+    "Drafting 'Characterizing Code-Switched Pragmatics' paper.",
+    "Jotting down Telugu free-verse poems documenting the transition from academic student to researcher."
+  ],
+  "learning": [
+    "Deepening my understanding of mechanistic interpretability techniques (probing internal activations).",
+    "Brushing up on basic Japanese language mechanics for the future MEXT scholarship cycle."
+  ],
+  "projects": [
+    "Refining the HuggingFace space deployment of the AI News Analyzer.",
+    "Organizing local code repositories to make my experiments fully open-source and reproducible."
+  ],
+  "goals": [
+    "Submit both research submissions to IDEA 2026 on time.",
+    "Establish initial contact with prospective PhD advisors in Tokyo."
+  ],
+  "challenges": [
+    "Balancing academic class schedules and rigorous coursework with late-night research training runs.",
+    "Mitigating GPU memory limitations on my local Lenovo LOQ setup when loading 8B parameter models."
+  ],
+  "recentlyCompleted": [
+    "Successfully defended the interim stage of the MCA major AI Mental Health Chatbot project (June 19).",
+    "Shortlisted for the IBM AI Engineer career track."
+  ]
+}

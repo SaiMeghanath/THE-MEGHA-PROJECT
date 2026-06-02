@@ -1,0 +1,36 @@
+[
+  {
+    "id": "RES-01",
+    "title": "Cross-Lingual Sycophancy in Multilingual Language Models",
+    "type": "Adversarial Bias Audit",
+    "status": "Active Research",
+    "stage": "Methodology & Dataset Construction",
+    "venue": "IDEA 2026 Target",
+    "authors": "Aladurthi Sai Meghanath, A. Gupta",
+    "abstract": "Investigating whether sycophancy behaviours in large language models vary across English, Hindi, and Hinglish prompts. Developing multilingual adversarial evaluation protocols and benchmark prompts to measure how alignment behaviours shift across linguistic and code-switched contexts. Current work focuses on dataset construction, prompt design, and evaluation methodology.",
+    "github": "https://github.com/SaiMeghanath/llm-sycophancy-crosslingual",
+    "dataset": null
+  },
+  {
+    "id": "RES-02",
+    "title": "Characterizing Code-Switched Pragmatics in Telugu-English Social Text",
+    "type": "Linguistic Pragmatics",
+    "status": "Research in Progress",
+    "stage": "Dataset Development & Schema Design",
+    "venue": "WSALT @ IDEA 2026 Target",
+    "authors": "Aladurthi Sai Meghanath, Dr. M. G. Thushara",
+    "abstract": "Constructing a Telugu-English code-switched pragmatics dataset focused on intent and emotion dynamics in romanized social text. Exploring whether linguistic features unique to Telugu-English communication can improve downstream understanding tasks. Current efforts focus on annotation schema design, dataset development, and corpus collection.",
+    "github": "https://github.com/SaiMeghanath/news-analyzer-nlp",
+    "dataset": null
+  },
+  {
+    "id": "RES-03",
+    "title": "Dravidian Narrative Structures in Autoregressive Representation Spaces",
+    "type": "COMPUTATIONAL HUMANITIES",
+    "status": "FUTURE RESEARCH DIRECTION",
+    "stage": "CONCEPT FORMULATION",
+    "venue": "Long-Term Research Interest",
+    "authors": "Aladurthi Sai Meghanath",
+    "abstract": "Current large language models inherit narrative assumptions primarily from high-resource training corpora dominated by Western storytelling traditions. I am interested in exploring whether autoregressive models capture narrative structures common to Dravidian languages, oral traditions, and regional storytelling frameworks. The goal is to investigate how culturally grounded narrative patterns are represented, preserved, or lost within modern language models."
+  }
+]

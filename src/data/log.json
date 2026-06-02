@@ -1,0 +1,32 @@
+[
+  {
+    "date": "June 2026",
+    "activity": "Evaluation Design & Adversarial Auditing",
+    "observation": "Outlining the evaluation criteria for cross-lingual sycophancy audits. Focus is on detailing how flattery cues and implicit user political opinions manifest in mixed-mode conversational benchmarks."
+  },
+  {
+    "date": "May 2026",
+    "activity": "Repository Setup & Pipeline Development",
+    "observation": "Established public GitHub workspaces for primary NLP experiments, including news analysis pipelines. Initialized query structures and local environmental scripts for foundation model endpoint audits."
+  },
+  {
+    "date": "April 2026",
+    "activity": "Dataset Planning & Translation Framing",
+    "observation": "Drafted translation guidelines and morphological schema for South Asian code-switched dialogues. Designed guidelines to ensure native contextual nuances are preserved when constructing adversarial test sets."
+  },
+  {
+    "date": "March 2026",
+    "activity": "IDEA 2026 Collaboration Initiated",
+    "observation": "Met with MCA advisors and student collaborators to coordinate the research roadmap. Structured the distribution of labor across literature mining, baseline execution, and manuscript structuring."
+  },
+  {
+    "date": "Jan – Feb 2026",
+    "activity": "Literature Review Phase",
+    "observation": "Conducted a systematic search of research papers on post-hoc explainability methods (LIME, SHAP) and adversarial alignment vulnerabilities in autoregressive models."
+  },
+  {
+    "date": "Late 2025",
+    "activity": "Research Direction Formation",
+    "observation": "Synthesized MCA coursework insights and local internship observations. Resolved to focus my personal research efforts entirely on multilingual NLP, explainability, and linguistic audits."
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "category": "Linguistic Notes",
+    "title": "Between Telugu and Kannada",
+    "date": "June 2026",
+    "text": "Growing up switching between Telugu and Kannada at home, I realized early that some feelings just don't translate. A warm phrase in one language can feel completely flat in another. Standard translation tools try to normalize these differences, but the real beauty is in that friction. It’s why I want to study NLP—not to make all languages behave like English, but to help models respect the local textures of how we actually speak."
+  },
+  {
+    "category": "Literature Reflection",
+    "title": "Moral Complexity",
+    "date": "May 2026",
+    "text": "Reading The Brothers Karamazov late at night, I am constantly reminded of how messy human thought is. Dostoevsky writes about faith, doubt, and moral conflicts in ways that can't be reduced to a simple logical checklist. Reading Dostoevsky reminds me that people rarely communicate through facts alone. Context, contradiction, and unspoken assumptions matter just as much."
+  },
+  {
+    "category": "Research Lesson",
+    "title": "The Art of Patience",
+    "date": "May 2026",
+    "text": "My first few months of working with language models taught me that the biggest challenge isn't the code—it’s clean data and patience. When API endpoints rate-limit or models return completely generic responses, it’s easy to feel stuck. But I’ve learned to slow down. High-quality research isn't about chasing the highest score on a leaderboard; it is about building small, reliable benchmarks that tell the truth, even if the results are modest."
+  },
+  {
+    "category": "Long-term Road",
+    "title": "The Long Road",
+    "date": "April 2026",
+    "text": "A PhD remains a long-term goal rather than an immediate destination. Learning Japanese, strengthening research skills, and building meaningful publications matter more to me than rushing the process. The goal is not simply to reach a university abroad, but to become the kind of researcher who deserves to be there."
+  }
+]
