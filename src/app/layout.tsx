@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Inter, DM_Mono } from "next/font/google";
 import "./globals.css";
 import Cursor from "../components/Cursor";
+import { Analytics } from "@vercel/analytics/next";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -48,6 +49,7 @@ export default function RootLayout({
       <body className="font-sans bg-bg text-text antialiased selection:bg-accent-dim selection:text-accent no-scrollbar overflow-x-hidden">
         <Cursor />
         {children}
+        <Analytics />
       </body>
     </html>
   );
